@@ -278,8 +278,461 @@ USE toko_online;
 ```
 
 ---
+# Tipe Data Kolom dalam Database
 
-# 2. Membuat Tabel Users dengan Constraint
+Saat membuat tabel database,
+kita tidak hanya menentukan nama kolom.
+
+Kita juga harus menentukan:
+
+> jenis data apa yang boleh disimpan.
+
+Karena komputer perlu memahami:
+
+- apakah data berupa angka
+- text
+- tanggal
+- atau nilai logika
+
+Inilah yang disebut:
+
+# Tipe Data (Data Type)
+
+---
+
+# Kenapa Tipe Data Penting?
+
+Mari berpikir.
+
+Apakah masuk akal jika:
+
+```text
+umur = "Laptop"
+```
+
+Tentu tidak.
+
+Karena:
+
+- umur seharusnya angka
+- nama seharusnya text
+- tanggal seharusnya format waktu
+
+Database menggunakan tipe data
+untuk menjaga struktur informasi tetap benar.
+
+---
+
+# 1. INT — Bilangan Bulat
+
+Digunakan untuk angka bulat.
+
+Contoh:
+
+- umur
+- stok barang
+- jumlah transaksi
+
+---
+
+## Contoh
+
+```sql
+umur INT
+```
+
+---
+
+# Studi Kasus
+
+```sql
+CREATE TABLE users (
+  id INT,
+  umur INT
+);
+```
+
+---
+
+# Pertanyaan Reflektif
+
+> “Kenapa umur tidak menggunakan VARCHAR?”
+
+Karena umur digunakan untuk operasi matematika.
+
+---
+
+# 2. VARCHAR — Text Pendek
+
+Digunakan untuk text atau string.
+
+Biasanya memiliki batas karakter.
+
+---
+
+## Contoh
+
+```sql
+nama VARCHAR(100)
+```
+
+Artinya:
+
+- text
+- maksimal 100 karakter
+
+---
+
+# Studi Kasus
+
+```sql
+CREATE TABLE products (
+  nama_produk VARCHAR(100)
+);
+```
+
+---
+
+# Kenapa VARCHAR Memiliki Angka?
+
+```sql
+VARCHAR(100)
+```
+
+karena database perlu mengetahui:
+
+> berapa maksimal ukuran text.
+
+---
+
+# 3. TEXT — Text Panjang
+
+Digunakan untuk text yang sangat panjang.
+
+Contoh:
+
+- deskripsi produk
+- artikel
+- komentar panjang
+
+---
+
+## Contoh
+
+```sql
+deskripsi TEXT
+```
+
+---
+
+# Studi Kasus
+
+```sql
+CREATE TABLE products (
+  deskripsi TEXT
+);
+```
+
+---
+
+# Pertanyaan Reflektif
+
+> “Kenapa tidak semua text menggunakan TEXT saja?”
+
+Karena tipe data lebih besar
+biasanya memakan resource lebih banyak.
+
+---
+
+# 4. DECIMAL — Angka Desimal
+
+Digunakan untuk angka pecahan yang presisi.
+
+Sangat penting untuk:
+
+- harga
+- uang
+- keuangan
+
+---
+
+## Contoh
+
+```sql
+harga DECIMAL(10,2)
+```
+
+---
+
+# Penjelasan
+
+```text
+10 = total digit
+2 = angka di belakang koma
+```
+
+---
+
+# Studi Kasus
+
+```sql
+CREATE TABLE products (
+  harga DECIMAL(10,2)
+);
+```
+
+---
+
+# Pertanyaan Penting
+
+> “Kenapa harga tidak menggunakan FLOAT?”
+
+Karena FLOAT bisa menghasilkan
+kesalahan pembulatan kecil.
+
+Dalam sistem keuangan,
+presisi sangat penting.
+
+---
+
+# 5. FLOAT — Angka Pecahan
+
+Digunakan untuk angka desimal umum.
+
+Contoh:
+
+- tinggi badan
+- berat badan
+- data sensor
+
+---
+
+## Contoh
+
+```sql
+berat FLOAT
+```
+
+---
+
+# 6. DATE — Tanggal
+
+Digunakan untuk menyimpan tanggal.
+
+---
+
+## Contoh
+
+```sql
+tanggal_lahir DATE
+```
+
+---
+
+# Format DATE
+
+```text
+YYYY-MM-DD
+```
+
+---
+
+# Studi Kasus
+
+```sql
+CREATE TABLE users (
+  tanggal_lahir DATE
+);
+```
+
+---
+
+# 7. DATETIME — Tanggal dan Waktu
+
+Digunakan untuk:
+
+- waktu transaksi
+- waktu login
+- waktu upload
+
+---
+
+## Contoh
+
+```sql
+created_at DATETIME
+```
+
+---
+
+# Studi Kasus
+
+```sql
+CREATE TABLE orders (
+  created_at DATETIME
+);
+```
+
+---
+
+# Pertanyaan Reflektif
+
+> “Kenapa transaksi perlu menyimpan waktu?”
+
+Karena sistem modern
+perlu mengetahui kapan suatu peristiwa terjadi.
+
+---
+
+# 8. BOOLEAN — Nilai True atau False
+
+Digunakan untuk data logika.
+
+---
+
+## Contoh
+
+```sql
+is_admin BOOLEAN
+```
+
+---
+
+# Nilai BOOLEAN
+
+```text
+TRUE
+FALSE
+```
+
+---
+
+# Studi Kasus
+
+```sql
+CREATE TABLE users (
+  is_active BOOLEAN
+);
+```
+
+---
+
+# 9. ENUM — Pilihan Tetap
+
+Digunakan jika nilai sudah ditentukan.
+
+---
+
+## Contoh
+
+```sql
+status ENUM('pending', 'paid', 'cancel')
+```
+
+---
+
+# Studi Kasus
+
+```sql
+CREATE TABLE orders (
+  status ENUM('pending', 'paid', 'cancel')
+);
+```
+
+---
+
+# Pertanyaan Penting
+
+> “Kenapa status dibuat terbatas?”
+
+Karena database perlu menjaga
+agar nilai tetap konsisten.
+
+---
+
+# 10. AUTO_INCREMENT
+
+Digunakan agar angka bertambah otomatis.
+
+Biasanya dipakai pada:
+
+```sql
+id INT AUTO_INCREMENT
+```
+
+---
+
+# Studi Kasus
+
+```sql
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY
+);
+```
+
+---
+
+# Cara Kerja
+
+```text
+1
+2
+3
+4
+```
+
+Database otomatis menambah angka.
+
+---
+
+# Cara Berpikir Penting
+
+Pemilihan tipe data bukan sekadar syntax.
+
+Pemilihan tipe data mempengaruhi:
+
+- performa database
+- validasi data
+- penggunaan storage
+- konsistensi sistem
+
+---
+
+# Contoh Tabel Nyata
+
+```sql
+CREATE TABLE products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  deskripsi TEXT,
+  harga DECIMAL(10,2),
+  stok INT,
+  status ENUM('tersedia', 'habis'),
+  created_at DATETIME
+);
+```
+
+---
+
+# Kesimpulan
+
+Tipe data membantu database memahami:
+
+- bentuk data
+- aturan data
+- cara menyimpan data
+
+Database modern tidak hanya menyimpan informasi.
+
+Database juga mengatur struktur informasi
+agar tetap konsisten dan efisien.
+
+
+
+---
+
+
+# 2. Lanjut Membuat Tabel Users dengan Constraint
 
 Sekarang kita upgrade tabel users
 agar lebih aman.
@@ -429,7 +882,7 @@ Karena database sedang menjaga konsistensi sistem.
 
 ---
 
-# 4. Membuat Tabel Products
+# 4. Versi Membuat Tabel Products Sederhana
 
 Sekarang kita membuat tabel produk.
 
