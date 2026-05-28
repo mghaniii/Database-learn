@@ -611,7 +611,7 @@ FALSE
 
 ```sql
 CREATE TABLE users (
-  is_active BOOLEAN
+  is_admin BOOLEAN
 );
 ```
 
