@@ -1,0 +1,5 @@
+mysqldump -u [nama_pengguna] -p [nama_database] > [nama_file_ekspor].sql
+
+
+
+mysql -u root -p toko_online < "E:\MATKUL\New folder\New folder\T_O.sql"

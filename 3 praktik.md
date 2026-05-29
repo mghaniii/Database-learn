@@ -386,7 +386,7 @@ Artinya:
 # Studi Kasus
 
 ```sql
-CREATE TABLE products (
+CREATE TABLE product (
   nama_produk VARCHAR(100)
 );
 ```
@@ -428,7 +428,7 @@ deskripsi TEXT
 # Studi Kasus
 
 ```sql
-CREATE TABLE products (
+CREATE TABLE product (
   deskripsi TEXT
 );
 ```
@@ -476,7 +476,7 @@ harga DECIMAL(10,2)
 # Studi Kasus
 
 ```sql
-CREATE TABLE products (
+CREATE TABLE product (
   harga DECIMAL(10,2)
 );
 ```
@@ -701,15 +701,16 @@ Pemilihan tipe data mempengaruhi:
 # Contoh Tabel Nyata
 
 ```sql
-CREATE TABLE products (
+CREATE TABLE product (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nama VARCHAR(100) NOT NULL,
   deskripsi TEXT,
-  harga DECIMAL(10,2),
-  stok INT,
-  status ENUM('tersedia', 'habis'),
-  created_at DATETIME
+  harga DECIMAL(10,2) NOT NULL,
+  stok INT NOT NULL DEFAULT 0,
+  status ENUM('tersedia', 'habis') NOT NULL DEFAULT 'tersedia',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
 ```
 
 ---
@@ -739,10 +740,10 @@ agar lebih aman.
 
 ```sql
 CREATE TABLE users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  nama VARCHAR(100) NOT NULL,
-  email VARCHAR(100) NOT NULL UNIQUE,
-  status VARCHAR(20) DEFAULT 'active'
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    status VARCHAR(20) DEFAULT 'active'
 );
 ```
 
@@ -836,11 +837,9 @@ Database juga menjaga aturan data.
 # 3. Menambahkan User
 
 ```sql
-INSERT INTO users (nama, email)
-VALUES
-('Udin', 'udin@gmail.com'),
-('Ani', 'ani@gmail.com'),
-('Budi', 'budi@gmail.com');
+INSERT INTO users (nama, email, status) VALUES 
+('Udin ', 'Udin@email.com', 'active'),
+('Siti Aminah', 'siti@email.com', 'active');
 ```
 
 ---
@@ -859,7 +858,7 @@ Sekarang coba:
 
 ```sql
 INSERT INTO users (nama, email)
-VALUES ('Andi', 'udin@gmail.com');
+VALUES ('Andi', 'Udin@email.com');
 ```
 
 ---
@@ -882,15 +881,16 @@ Karena database sedang menjaga konsistensi sistem.
 
 ---
 
-# 4. Versi Membuat Tabel Products Sederhana
+# 4. Versi Membuat Tabel product Sederhana
 
 Sekarang kita membuat tabel produk.
 
 ```sql
-CREATE TABLE products (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  nama VARCHAR(100) NOT NULL,
-  harga INT NOT NULL
+CREATE TABLE product (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    harga DECIMAL(10,2) NOT NULL,
+    stok INT NOT NULL DEFAULT 0
 );
 ```
 
@@ -908,12 +908,10 @@ akan membuat transaksi bermasalah.
 # Menambahkan Produk
 
 ```sql
-INSERT INTO products (nama, harga)
-VALUES
-('Laptop', 7000000),
-('Mouse', 150000),
-('Keyboard', 300000),
-('Monitor', 2000000);
+INSERT INTO product (nama, deskripsi, harga, stok, status) VALUES 
+('Sepatu Running', 'Sepatu lari yang ringan dan nyaman digunakan sehari-hari.', 300000.00, 10, 'tersedia'),
+('Kemeja Flanel', 'Kemeja kotak-kotak bahan katun tebal berkualitass.', 150000.00, 5, 'tersedia');
+
 ```
 
 ---
@@ -921,7 +919,7 @@ VALUES
 # Melihat Produk
 
 ```sql
-SELECT * FROM products;
+SELECT * FROM product;
 ```
 
 ---
@@ -932,11 +930,11 @@ Sekarang kita masuk ke relasi database.
 
 ```sql
 CREATE TABLE orders (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  total INT NOT NULL,
-  FOREIGN KEY (user_id)
-  REFERENCES users(id)
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    total DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+
   ON DELETE CASCADE
   ON UPDATE CASCADE
 );
@@ -1056,9 +1054,8 @@ Relasi adalah cara menjaga konsistensi informasi.
 ```sql
 INSERT INTO orders (user_id, total)
 VALUES
-(1, 7000000),
-(1, 150000),
-(2, 300000);
+(1,  600000.00),
+
 ```
 
 ---
@@ -1098,7 +1095,7 @@ bagaimana cara melihat produk termahal?
 Gunakan:
 
 ```sql
-SELECT * FROM products
+SELECT * FROM product
 ORDER BY harga DESC;
 ```
 
@@ -1119,7 +1116,7 @@ dari besar ke kecil.
 # ASC
 
 ```sql
-SELECT * FROM products
+SELECT * FROM product
 ORDER BY harga ASC;
 ```
 
@@ -1143,7 +1140,7 @@ saat informasi tersusun.
 Kadang data terlalu banyak.
 
 ```sql
-SELECT * FROM products
+SELECT * FROM product
 LIMIT 2;
 ```
 
@@ -1158,7 +1155,7 @@ Artinya:
 Menampilkan 2 produk termahal:
 
 ```sql
-SELECT * FROM products
+SELECT * FROM product
 ORDER BY harga DESC
 LIMIT 2;
 ```
@@ -1170,7 +1167,7 @@ LIMIT 2;
 Mencari produk mahal:
 
 ```sql
-SELECT * FROM products
+SELECT * FROM product
 WHERE harga > 500000;
 ```
 
@@ -1179,7 +1176,7 @@ WHERE harga > 500000;
 # Menggunakan AND
 
 ```sql
-SELECT * FROM products
+SELECT * FROM product
 WHERE harga > 100000
 AND harga < 5000000;
 ```
@@ -1189,7 +1186,7 @@ AND harga < 5000000;
 # Menggunakan OR
 
 ```sql
-SELECT * FROM products
+SELECT * FROM product
 WHERE nama = 'Laptop'
 OR nama = 'Mouse';
 ```
@@ -1253,6 +1250,78 @@ Karena:
 
 ---
 
+---
+## Jika ada Studi Kasus pebuatan Nota, maka siapkan:
+
+
+
+```sql
+-- 1. BUAT TABEL USERS (Induk)
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    status VARCHAR(20) DEFAULT 'active'
+);
+
+-- 2. BUAT TABEL PRODUCT (Induk - Menggunakan DECIMAL untuk Harga)
+CREATE TABLE product (
+     id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(100) NOT NULL,
+  deskripsi TEXT,
+  harga DECIMAL(10,2) NOT NULL,
+  stok INT NOT NULL DEFAULT 0,
+  status ENUM('tersedia', 'habis') NOT NULL DEFAULT 'tersedia',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 3. BUAT TABEL ORDERS (Anak dari Users)
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    total DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- 4. BUAT TABEL ORDER_ITEMS (Anak dari Orders dan Product - Pusat JOIN Anda)
+CREATE TABLE order_items (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT NOT NULL,
+    product_id INT NOT NULL,
+    jumlah INT NOT NULL,
+    harga_satuan DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES product(id) ON DELETE RESTRICT
+);
+
+
+-- 5 ISI TABEL BARU 
+INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `jumlah`, `harga_satuan`) VALUES
+(1, 1, 1, 1, 300000.00),
+(2, 1, 2, 2, 150000.00);
+
+
+```
+
+
+
+```sql
+SELECT 
+    orders.id AS nomor_nota,
+    users.nama AS nama_pembeli,
+    product.nama AS nama_barang,
+    order_items.jumlah AS kuantitas,
+    order_items.harga_satuan AS harga_per_item,
+    (order_items.jumlah * order_items.harga_satuan) AS subtotal,
+    orders.total AS total_bayar
+FROM order_items
+JOIN orders ON order_items.order_id = orders.id
+JOIN users ON orders.user_id = users.id
+JOIN product ON order_items.product_id = product.id
+WHERE orders.id = 1;
+```
+---
+
 # 10. INNER JOIN dan LEFT JOIN
 
 ## INNER JOIN
@@ -1272,14 +1341,19 @@ yang memiliki pasangan.
 # LEFT JOIN
 
 ```sql
-SELECT users.nama, orders.total
+SELECT 
+    users.id,
+    users.nama,
+    users.email,
+    orders.id,
+    orders.total
 FROM users
-LEFT JOIN orders
-ON users.id = orders.user_id;
+LEFT JOIN orders 
+    ON users.id = orders.user_id;
+
 ```
 
-Semua user tetap muncul,
-meski belum memiliki order.
+> "Query ini menampilkan seluruh pengguna yang terdaftar. Jika pengguna belum pernah membeli, kolom dari tabel orders akan otomatis berisi nilai NULL."
 
 ---
 
@@ -1291,6 +1365,36 @@ Karena dalam dunia nyata,
 tidak semua data selalu lengkap.
 
 ---
+
+## GABUNGAN LEFT DAN RIGHT
+
+```sql 
+SELECT users.nama, orders.id AS nomor_nota, orders.total 
+FROM users 
+LEFT JOIN orders ON users.id = orders.user_id
+
+UNION
+
+SELECT users.nama, orders.id AS nomor_nota, orders.total 
+FROM users 
+RIGHT JOIN orders ON users.id = orders.user_id;
+
+```
+## Emang ada Right join?
+
+```sql
+SELECT 
+    users.id,
+    users.nama,
+    orders.id,
+    orders.total
+FROM users
+RIGHT JOIN orders 
+    ON users.id = orders.user_id;
+
+```
+>"Query ini berfokus pada tabel orders (kanan). Pengguna yang belum pernah belanja tidak akan masuk ke dalam hasil query ini."
+
 
 # 11. Error adalah Bagian Belajar
 

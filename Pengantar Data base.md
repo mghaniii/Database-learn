@@ -746,7 +746,7 @@ Semua data hilang.
 
 ```sql
 CREATE TABLE users (
-  id SERIAL PRIMARY KEY,
+  id INT AUTO_INCREMENT PRIMARY KEY,
   nama VARCHAR(100),
   umur INT
 );
